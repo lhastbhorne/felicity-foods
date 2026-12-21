@@ -339,10 +339,10 @@ function AdminDashboard() {
 
           <Link
             to="/admin/products"
-            className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#123D2B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#245B3E]"
+            className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#123D2B] px-4 py-3 text-sm font-semibold !text-white transition hover:bg-[#245B3E] hover:!text-white"
           >
-            Manage Products
-            <ArrowRight size={16} />
+            <span className="!text-white">Manage Products</span>
+            <ArrowRight size={16} className="!text-white" />
           </Link>
         </div>
       </section>

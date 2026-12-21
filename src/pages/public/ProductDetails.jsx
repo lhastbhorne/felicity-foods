@@ -34,6 +34,7 @@ function ProductDetails() {
   const [added, setAdded] = useState(false);
   const [selectedVariationId, setSelectedVariationId] = useState("");
 
+  // Fetch products
   useEffect(() => {
     let isMounted = true;
 
@@ -69,26 +70,33 @@ function ProductDetails() {
     };
   }, []);
 
+  // Find current product
   const product = useMemo(
     () => products.find((item) => String(item.id) === String(id)),
     [products, id],
   );
 
+  // Set default variation when product changes
   useEffect(() => {
     if (product) {
       setSelectedVariationId(
         product.displayVariation?.id || product.variations?.[0]?.id || "",
       );
+
       setQuantity(1);
       setAdded(false);
     }
   }, [product]);
 
+  // Get selected variation
   const selectedVariation =
     product?.variations?.find(
       (variation) => String(variation.id) === String(selectedVariationId),
-    ) || product?.displayVariation;
+    ) ||
+    product?.displayVariation ||
+    product?.variations?.[0];
 
+  // Get related products
   const relatedProducts = useMemo(() => {
     if (!product) return [];
 
@@ -99,6 +107,7 @@ function ProductDetails() {
       .slice(0, 4);
   }, [products, product]);
 
+  // Add product to cart
   function handleAddToCart() {
     if (!product || !selectedVariation) return;
 
@@ -119,10 +128,12 @@ function ProductDetails() {
     setAdded(true);
   }
 
+  // Loading state
   if (loading) {
     return (
       <main className="flex min-h-[65vh] flex-col items-center justify-center bg-[#FAF9F5] px-5 text-center">
         <LoaderCircle size={36} className="animate-spin text-[#245B3E]" />
+
         <p className="mt-4 text-sm font-medium text-gray-500">
           Loading product details...
         </p>
@@ -130,28 +141,33 @@ function ProductDetails() {
     );
   }
 
+  // Error state
   if (loadError) {
     return (
       <main className="flex min-h-[65vh] items-center justify-center bg-[#FAF9F5] px-5">
         <div className="max-w-md text-center">
           <Package size={36} className="mx-auto text-[#245B3E]" />
+
           <h1 className="mt-5 text-2xl font-bold text-[#123D2B]">
             Unable to load product
           </h1>
+
           <p className="mt-3 leading-7 text-gray-500">{loadError}</p>
+
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#123D2B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#245B3E]"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#123D2B] px-6 py-3 text-sm font-semibold !text-white transition hover:bg-[#245B3E]"
           >
-            <RefreshCw size={16} />
-            Try Again
+            <RefreshCw size={16} className="text-white" />
+            <span className="text-white">Try Again</span>
           </button>
         </div>
       </main>
     );
   }
 
+  // Product not found
   if (!product || !selectedVariation) {
     return (
       <main className="flex min-h-[65vh] items-center justify-center bg-[#FAF9F5] px-5">
@@ -171,10 +187,10 @@ function ProductDetails() {
 
           <Link
             to="/shop"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#123D2B] px-7 py-3 font-semibold text-white transition hover:bg-[#245B3E]"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#123D2B] px-7 py-3 font-semibold !text-white transition hover:bg-[#245B3E]"
           >
-            <ArrowLeft size={17} />
-            Back to Shop
+            <ArrowLeft size={17} className="text-white" />
+            <span className="text-white">Back to Shop</span>
           </Link>
         </div>
       </main>
@@ -190,25 +206,35 @@ function ProductDetails() {
             <Link to="/" className="transition hover:text-[#245B3E]">
               Home
             </Link>
+
             <span>/</span>
+
             <Link to="/shop" className="transition hover:text-[#245B3E]">
               Shop
             </Link>
+
             <span>/</span>
+
             <span className="font-medium text-[#123D2B]">{product.name}</span>
           </div>
 
           <Link
             to="/cart"
-            aria-label={`Shopping cart with ${cartCount} items`}
-            className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#123D2B]/15 bg-white text-[#123D2B] shadow-md transition hover:border-[#245B3E] hover:bg-[#EAEFE9]"
+            style={{ color: "#FFFFFF" }}
+            className="flex items-center justify-between gap-3 rounded-2xl bg-[#123D2B] px-4 py-3 !text-white shadow-lg transition hover:bg-[#245B3E] sm:px-5 sm:py-4"
           >
-            <ShoppingCart size={23} strokeWidth={2.5} />
-            {cartCount > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-[#FAF9F5] bg-[#E8B85C] px-1 text-xs font-extrabold text-[#123D2B]">
-                {cartCount}
+            <div className="flex items-center gap-2">
+              <ShoppingCart size={18} style={{ color: "#FFFFFF" }} />
+
+              <span
+                className="text-xs font-bold sm:text-sm"
+                style={{ color: "#FFFFFF" }}
+              >
+                Cart ({cartCount})
               </span>
-            )}
+            </div>
+
+            <ArrowRight size={16} style={{ color: "#FFFFFF" }} />
           </Link>
         </div>
       </div>
@@ -231,7 +257,10 @@ function ProductDetails() {
                 className="aspect-square w-full object-cover"
                 initial={{ scale: 1.12 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 1, ease: "easeOut" }}
+                transition={{
+                  duration: 1,
+                  ease: "easeOut",
+                }}
               />
 
               {product.featured && (
@@ -245,10 +274,12 @@ function ProductDetails() {
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#123D2B]/10">
                 <Heart size={21} className="text-[#245B3E]" />
               </div>
+
               <div>
                 <p className="text-sm font-bold text-[#123D2B]">
                   Everyday essentials
                 </p>
+
                 <p className="mt-1 text-xs text-gray-500">Selected with care</p>
               </div>
             </div>
@@ -258,7 +289,11 @@ function ProductDetails() {
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: "easeOut" }}
+            transition={{
+              duration: 0.7,
+              delay: 0.12,
+              ease: "easeOut",
+            }}
             className="pt-5 lg:pt-0"
           >
             <span className="inline-flex rounded-full bg-[#245B3E]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#245B3E]">
@@ -282,50 +317,60 @@ function ProductDetails() {
             <div className="my-8 h-px bg-[#123D2B]/10" />
 
             {/* Product Variations */}
-            {product.variations.length > 1 && (
+            {product.variations?.length > 1 && (
               <div className="mb-8">
                 <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#123D2B]">
                   Choose an option
                 </h2>
 
                 <div className="flex flex-wrap gap-3">
-                  {product.variations.map((variation) => (
-                    <button
-                      key={variation.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedVariationId(variation.id);
-                        setAdded(false);
-                      }}
-                      className={`rounded-xl border px-4 py-3 text-left transition ${
-                        String(selectedVariationId) === String(variation.id)
-                          ? "border-[#123D2B] bg-[#123D2B] text-white"
-                          : "border-[#123D2B]/15 bg-white text-[#123D2B] hover:border-[#245B3E]"
-                      }`}
-                    >
-                      <span className="block text-sm font-semibold">
-                        {variation.name}
-                      </span>
-                      {variation.size && (
+                  {product.variations.map((variation) => {
+                    const isSelected =
+                      String(selectedVariationId) === String(variation.id);
+
+                    return (
+                      <button
+                        key={variation.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedVariationId(variation.id);
+                          setAdded(false);
+                        }}
+                        className={`rounded-xl border px-4 py-3 text-left transition ${
+                          isSelected
+                            ? "border-[#123D2B] bg-[#123D2B] !text-white"
+                            : "border-[#123D2B]/15 bg-white text-[#123D2B] hover:border-[#245B3E]"
+                        }`}
+                      >
                         <span
-                          className={`mt-1 block text-xs ${
-                            String(selectedVariationId) === String(variation.id)
-                              ? "text-white/70"
-                              : "text-gray-500"
+                          className={`block text-sm font-semibold ${
+                            isSelected ? "text-white" : "text-[#123D2B]"
                           }`}
                         >
-                          {variation.size}
+                          {variation.name}
                         </span>
-                      )}
-                    </button>
-                  ))}
+
+                        {variation.size && (
+                          <span
+                            className={`mt-1 block text-xs ${
+                              isSelected ? "text-white/70" : "text-gray-500"
+                            }`}
+                          >
+                            {variation.size}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
 
+            {/* Product Description */}
             <h2 className="text-sm font-bold uppercase tracking-wider text-[#123D2B]">
               Product Description
             </h2>
+
             <p className="mt-4 text-base leading-8 text-gray-600">
               {selectedVariation.description || product.description}
             </p>
@@ -369,12 +414,16 @@ function ProductDetails() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="group inline-flex flex-1 items-center justify-center gap-3 rounded-full bg-[#123D2B] px-7 py-4 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#245B3E] hover:shadow-xl"
+                style={{ color: "#FFFFFF" }}
+                className="group inline-flex flex-1 items-center justify-center gap-3 rounded-full bg-[#123D2B] px-7 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#245B3E] hover:shadow-xl"
               >
-                <ShoppingCart size={19} />
-                Add {quantity} to Cart
+                <ShoppingCart size={19} style={{ color: "#FFFFFF" }} />
+
+                <span style={{ color: "#FFFFFF" }}>Add {quantity} to Cart</span>
+
                 <ArrowRight
                   size={18}
+                  style={{ color: "#FFFFFF" }}
                   className="transition-transform group-hover:translate-x-1"
                 />
               </button>
@@ -391,9 +440,21 @@ function ProductDetails() {
             <AnimatePresence>
               {added && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10, height: 0 }}
-                  animate={{ opacity: 1, y: 0, height: "auto" }}
-                  exit={{ opacity: 0, y: 10, height: 0 }}
+                  initial={{
+                    opacity: 0,
+                    y: 10,
+                    height: 0,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    height: "auto",
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: 10,
+                    height: 0,
+                  }}
                   className="mt-5 flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-[#245B3E]/20 bg-[#245B3E]/5 p-4"
                 >
                   <div className="flex items-center gap-3 text-sm font-semibold text-[#245B3E]">
@@ -415,10 +476,12 @@ function ProductDetails() {
             <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#123D2B]/10 pt-7">
               <div className="flex items-start gap-3">
                 <ShieldCheck size={21} className="shrink-0 text-[#245B3E]" />
+
                 <div>
                   <p className="text-sm font-bold text-[#123D2B]">
                     Customer Care
                   </p>
+
                   <p className="mt-1 text-xs leading-5 text-gray-500">
                     Support when you need it.
                   </p>
@@ -427,10 +490,12 @@ function ProductDetails() {
 
               <div className="flex items-start gap-3">
                 <Truck size={21} className="shrink-0 text-[#245B3E]" />
+
                 <div>
                   <p className="text-sm font-bold text-[#123D2B]">
                     Delivery Options
                   </p>
+
                   <p className="mt-1 text-xs leading-5 text-gray-500">
                     Subject to your location.
                   </p>
@@ -450,6 +515,7 @@ function ProductDetails() {
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#245B3E]">
                   More to explore
                 </span>
+
                 <h2 className="mt-3 text-3xl font-semibold text-[#123D2B] sm:text-4xl">
                   You may also like
                 </h2>
@@ -466,7 +532,9 @@ function ProductDetails() {
 
             <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
               {relatedProducts.map((item, index) => {
-                const variation = item.displayVariation;
+                const variation = item.displayVariation || item.variations?.[0];
+
+                if (!variation) return null;
 
                 return (
                   <motion.div
@@ -474,14 +542,17 @@ function ProductDetails() {
                     initial={{ opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    transition={{
+                      delay: index * 0.1,
+                      duration: 0.5,
+                    }}
                     whileHover={{ y: -6 }}
                     className="group overflow-hidden rounded-2xl bg-white shadow-sm"
                   >
                     <Link to={`/product/${item.id}`}>
                       <div className="overflow-hidden bg-[#E9E6DC]">
                         <img
-                          src={variation?.image}
+                          src={variation.image}
                           alt={item.name}
                           loading="lazy"
                           className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -490,11 +561,13 @@ function ProductDetails() {
 
                       <div className="p-4">
                         <p className="text-xs text-gray-500">{item.category}</p>
+
                         <h3 className="mt-2 font-bold text-[#123D2B]">
                           {item.name}
                         </h3>
+
                         <p className="mt-3 font-bold text-[#245B3E]">
-                          {formatPrice(variation?.price)}
+                          {formatPrice(variation.price)}
                         </p>
                       </div>
                     </Link>
@@ -517,25 +590,40 @@ function ProductDetails() {
           >
             <Link
               to="/cart"
-              className="flex items-center justify-between gap-3 rounded-2xl bg-[#123D2B] px-5 py-4 text-white shadow-2xl transition hover:bg-[#245B3E]"
+              style={{ color: "#FFFFFF" }}
+              className="flex items-center justify-between gap-3 rounded-2xl bg-[#123D2B] px-5 py-4 !text-white shadow-2xl transition hover:bg-[#245B3E]"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <ShoppingCart size={19} />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                  <ShoppingCart size={19} style={{ color: "#FFFFFF" }} />
                 </div>
+
                 <div className="min-w-0">
-                  <p className="text-sm font-bold">View Cart ({cartCount})</p>
-                  <p className="text-xs text-white/60">
+                  <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>
+                    View Cart ({cartCount})
+                  </p>
+
+                  <p
+                    className="text-xs"
+                    style={{
+                      color: "#FFFFFF",
+                      opacity: 0.85,
+                    }}
+                  >
                     Review your selected products
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="text-sm font-bold">
+                <span
+                  className="text-sm font-bold"
+                  style={{ color: "#FFFFFF" }}
+                >
                   {formatPrice(cartSubtotal)}
                 </span>
-                <ArrowRight size={18} />
+
+                <ArrowRight size={18} style={{ color: "#FFFFFF" }} />
               </div>
             </Link>
           </motion.div>

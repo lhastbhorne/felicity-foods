@@ -175,16 +175,31 @@ function Shop() {
 
           <Link
             to="/cart"
-            className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 ease-out hover:bg-white/20"
-            aria-label={`Shopping cart with ${cartCount} items`}
+            className="flex items-center justify-between rounded-2xl bg-[#123D2B] px-5 py-4 !text-white shadow-2xl transition-colors duration-300 ease-out hover:bg-[#245B3E] hover:!text-white"
           >
-            <ShoppingCart size={21} />
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+                <ShoppingCart size={19} className="!text-white" />
+              </div>
 
-            {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E8B85C] px-1 text-xs font-bold text-[#123D2B]">
-                {cartCount}
+              <div>
+                <p className="text-sm font-bold !text-white">
+                  View Cart ({cartCount})
+                </p>
+
+                <p className="text-xs !text-white/80">
+                  Review your selected products
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold !text-white">
+                {formatPrice(cartSubtotal)}
               </span>
-            )}
+
+              <ArrowRight size={18} className="!text-white" />
+            </div>
           </Link>
         </div>
       </section>
@@ -381,6 +396,7 @@ function Shop() {
       </section>
 
       {/* Timed Floating Cart */}
+      {/* Timed Floating Cart */}
       <AnimatePresence>
         {hasCartItems && showFloatingCart && (
           <motion.div
@@ -393,30 +409,37 @@ function Shop() {
           >
             <Link
               to="/cart"
-              className="flex items-center justify-between rounded-2xl bg-[#123D2B] px-5 py-4 !text-white shadow-2xl transition-colors duration-300 ease-out hover:bg-[#245B3E] hover:!text-white"
+              style={{ color: "#FFFFFF" }}
+              className="flex items-center justify-between rounded-2xl bg-[#123D2B] px-5 py-4 !text-white shadow-2xl transition-colors duration-300 hover:bg-[#245B3E]"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
-                  <ShoppingCart size={19} className="text-white" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+                  <ShoppingCart size={19} style={{ color: "#FFFFFF" }} />
                 </div>
 
                 <div>
-                  <p className="text-sm font-bold !text-white">
+                  <p className="text-sm font-bold" style={{ color: "#FFFFFF" }}>
                     View Cart ({cartCount})
                   </p>
 
-                  <p className="text-xs !text-white/70">
+                  <p
+                    className="text-xs"
+                    style={{ color: "#FFFFFF", opacity: 0.85 }}
+                  >
                     Review your selected products
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold !text-white">
+                <span
+                  className="text-sm font-bold"
+                  style={{ color: "#FFFFFF" }}
+                >
                   {formatPrice(cartSubtotal)}
                 </span>
 
-                <ArrowRight size={18} className="text-white" />
+                <ArrowRight size={18} style={{ color: "#FFFFFF" }} />
               </div>
             </Link>
           </motion.div>

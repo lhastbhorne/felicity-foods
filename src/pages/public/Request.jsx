@@ -237,7 +237,7 @@ Please review this request and confirm product availability and final cost.
 
             <div className="mt-5">
               <label className={labelClass}>
-                What would you like us to buy? *
+                What would you like to buy from us? *
               </label>
 
               <textarea

@@ -149,10 +149,10 @@ function ProductCard({ product, index }) {
 
           <Link
             to={`/admin/products/${product.id}/edit`}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#245B3E] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#123D2B]"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#245B3E] px-3 py-2.5 text-sm font-semibold !text-white transition hover:bg-[#123D2B] hover:!text-white"
           >
-            <Pencil size={16} />
-            Edit
+            <Pencil size={16} className="!text-white" />
+            <span className="!text-white">Edit</span>
           </Link>
         </div>
       </div>
@@ -255,10 +255,10 @@ export default function ManageProducts() {
 
         <Link
           to="/admin/products/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#245B3E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123D2B]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#245B3E] px-5 py-3 text-sm font-semibold !text-white transition hover:bg-[#123D2B] hover:!text-white"
         >
-          <Plus size={18} />
-          Add New Product
+          <Plus size={18} className="!text-white" />
+          <span className="!text-white">Add New Product</span>
         </Link>
       </div>
 
